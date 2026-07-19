@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>123蒔光私廚 Shi-Guang | 歐陸無菜單料理</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FAF6ED',
+                            100: '#F3E9CE',
+                            200: '#E3CC94',
+                            300: '#D1AB57',
+                            400: '#C29135',
+                            500: '#A17523',
+                            600: '#815C1B',
+                            700: '#614413',
+                            800: '#412C0B',
+                            900: '#261905',
+                        },
+                        dark: {
+                            950: '#0B0B0A',
+                            900: '#141412',
+                            800: '#1F1E1B',
+                            700: '#2A2925',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Noto Serif TC', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A17523;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C29135;
+        }
+
+        /* Fade-in animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active navigation highlight styling */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #D1AB57;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950 overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-transparent py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#hero" class="flex flex-col items-start group">
+                <span class="font-serif text-xl md:text-2xl font-bold tracking-[0.2em] text-gold-300 group-hover:text-gold-100 transition-colors duration-300">
+                    蒔光私廚
+                </span>
+                <span class="text-[9px] tracking-[0.4em] text-neutral-400 uppercase font-light mt-0.5 group-hover:text-neutral-200 transition-colors duration-300">
+                    SHI GUANG BISTRO
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-10 text-sm tracking-[0.15em] font-medium text-neutral-300">
+                <a href="#about" class="nav-link hover:text-gold-300 transition-colors duration-300">關於我們</a>
+                <a href="#menu" class="nav-link hover:text-gold-300 transition-colors duration-300">精選菜單</a>
+                <a href="#ambience" class="nav-link hover:text-gold-300 transition-colors duration-300">環境氛圍</a>
+                <a href="#contact" class="nav-link hover:text-gold-300 transition-colors duration-300">聯絡預約</a>
+            </nav>
+
+            <!-- Reservation Button (CTA) -->
+            <div class="hidden md:block">
+                <button onclick="openBookingModal()" class="px-6 py-2.5 border border-gold-400 text-gold-300 hover:bg-gold-500 hover:text-dark-950 hover:border-gold-500 text-sm tracking-[0.2em] rounded-sm transition-all duration-300 ease-in-out font-medium shadow-md shadow-gold-900/10 hover:shadow-lg hover:shadow-gold-500/20">
+                    線上預約
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-neutral-300 hover:text-gold-300 focus:outline-none transition-colors" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu Drawer -->
+        <div id="mobile-menu" class="fixed inset-0 bg-dark-950/98 z-40 flex flex-col justify-center items-center transform translate-x-full transition-transform duration-500 ease-in-out md:hidden">
+            <button id="mobile-menu-close" class="absolute top-6 right-6 text-neutral-400 hover:text-gold-300 text-3xl focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <a href="#hero" class="flex flex-col items-center mb-16">
+                <span class="font-serif text-2xl font-bold tracking-[0.2em] text-gold-300">蒔光私廚</span>
+                <span class="text-[10px] tracking-[0.4em] text-neutral-400 uppercase font-light mt-1">SHI GUANG BISTRO</span>
+            </a>
+
+            <nav class="flex flex-col space-y-8 text-center text-lg tracking-[0.2em]">
+                <a href="#about" class="hover:text-gold-300 transition-colors duration-300 font-serif">關於我們</a>
+                <a href="#menu" class="hover:text-gold-300 transition-colors duration-300 font-serif">精選菜單</a>
+                <a href="#ambience" class="hover:text-gold-300 transition-colors duration-300 font-serif">環境氛圍</a>
+                <a href="#contact" class="hover:text-gold-300 transition-colors duration-300 font-serif">聯絡預約</a>
+            </nav>
+
+            <button onclick="openBookingModal(); toggleMobileMenu();" class="mt-12 px-8 py-3 bg-gold-500 text-dark-950 hover:bg-gold-400 font-semibold text-sm tracking-[0.25em] rounded-sm transition-all duration-300">
+                立即線上預約
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section with Auto Carousel Background -->
+    <section id="hero" class="relative h-screen w-full overflow-hidden flex items-center justify-center bg-dark-950">
+        <!-- Background Sliders -->
+        <div class="absolute inset-0 z-0">
+            <!-- Slide 1 -->
+            <div class="hero-slide absolute inset-0 opacity-100 transition-all duration-1000 transform scale-100 ease-out bg-cover bg-center" 
+                 style="background-image: linear-gradient(to bottom, rgba(11, 11, 10, 0.4), rgba(11, 11, 10, 0.85)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920');">
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 opacity-0 transition-all duration-1000 transform scale-105 ease-out bg-cover bg-center" 
+                 style="background-image: linear-gradient(to bottom, rgba(11, 11, 10, 0.4), rgba(11, 11, 10, 0.85)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920');">
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide absolute inset-0 opacity-0 transition-all duration-1000 transform scale-105 ease-out bg-cover bg-center" 
+                 style="background-image: linear-gradient(to bottom, rgba(11, 11, 10, 0.4), rgba(11, 11, 10, 0.85)), url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1920');">
+            </div>
+        </div>
+
+        <!-- Hero Content Overlays -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center select-none">
+            <p class="text-gold-300 tracking-[0.4em] uppercase text-xs md:text-sm mb-6 animate-pulse font-serif">
+                ─ Welcome to Shi-Guang ─
+            </p>
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-neutral-50 tracking-[0.1em] mb-8 leading-tight">
+                蒔光私廚
+            </h1>
+            
+            <!-- Taglines paired with slides -->
+            <div class="h-24 md:h-16 flex items-center justify-center">
+                <div class="hero-tagline opacity-100 transition-all duration-1000 text-lg md:text-2xl text-neutral-300 font-light tracking-wide max-w-2xl mx-auto font-serif">
+                    「用當季的風土，為您寫一首關於時間的詩。」
+                </div>
+                <div class="hero-tagline hidden opacity-0 transition-all duration-1000 text-lg md:text-2xl text-neutral-300 font-light tracking-wide max-w-2xl mx-auto font-serif">
+                    「圍繞爐火與歡笑，找回生活裡久違的儀式感。」
+                </div>
+                <div class="hero-tagline hidden opacity-0 transition-all duration-1000 text-lg md:text-2xl text-neutral-300 font-light tracking-wide max-w-2xl mx-auto font-serif">
+                    「慢熬細琢的溫度，只為驚艷您挑剔的味蕾。」
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold rounded-sm text-sm tracking-[0.2em] transition-all duration-300 transform hover:-translate-y-0.5">
+                    立即預約時光
+                </button>
+                <a href="#about" class="w-full sm:w-auto px-8 py-3.5 border border-neutral-600 hover:border-gold-300 hover:text-gold-300 text-neutral-300 text-sm tracking-[0.2em] rounded-sm transition-all duration-300 text-center">
+                    探索更多
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center">
+            <span class="text-[9px] tracking-[0.3em] uppercase text-neutral-500 mb-2">Scroll Down</span>
+            <div class="w-[1px] h-12 bg-neutral-800 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-gold-400 animate-[bounce_1.8s_infinite] duration-1000"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 md:py-32 bg-dark-950 relative overflow-hidden">
+        <!-- Abstract Gold Accent Line Background -->
+        <div class="absolute top-1/4 right-0 w-64 h-64 bg-gold-900/5 rounded-full filter blur-[120px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                
+                <!-- About Image with Overlay Effects (Left on Desktop) -->
+                <div class="lg:col-span-5 relative group fade-in">
+                    <div class="absolute -inset-1.5 border border-gold-500/30 rounded-sm translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500"></div>
+                    <div class="relative overflow-hidden aspect-[4/5] rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=800" 
+                             alt="Chef Crafting Culinary" 
+                             class="w-full h-full object-cover transition-transform duration-700 ease-out scale-100 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1e1e1a/d1ab57?text=Shi+Guang+Chef';">
+                        <!-- Dark vignette inside photo -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950/40 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- About Narrative Text (Right on Desktop) -->
+                <div class="lg:col-span-7 flex flex-col justify-center fade-in">
+                    <span class="text-gold-400 tracking-[0.3em] font-serif uppercase text-xs mb-3 block">
+                        Our philosophy & Story
+                    </span>
+                    <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-neutral-50 mb-8">
+                        關於蒔光私廚
+                    </h2>
+                    <div class="h-[1px] w-16 bg-gold-400/80 mb-8"></div>
+                    
+                    <p class="text-neutral-300 text-base md:text-lg leading-relaxed font-serif tracking-wide mb-6">
+                        在「蒔光」，我們相信每一道料理都是時間的禮物。主廚秉持「從產地到餐桌」的誠摯信念，每日親自走訪在地小農，依循節氣尋覓最富生命力的當季食材。
+                    </p>
+                    <p class="text-neutral-400 text-sm md:text-base leading-relaxed tracking-wider mb-8">
+                        我們融合經典歐陸烹調技法與對土地的敬意，不走繁複堆疊的炫技，而是用火候與耐心，溫柔喚醒食材最初的純粹與甘甜。這裡不只是一間餐廳，更是我們與您分享生活溫度的客廳。
+                    </p>
+
+                    <!-- Accolades/Trust badges -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
+                        <div>
+                            <p class="font-serif text-2xl md:text-3xl font-semibold text-gold-300">100%</p>
+                            <p class="text-xs text-neutral-400 tracking-wider mt-1">精選在地時令</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl md:text-3xl font-semibold text-gold-300">24H</p>
+                            <p class="text-xs text-neutral-400 tracking-wider mt-1">慢工匠心慢熬</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl md:text-3xl font-semibold text-gold-300">12席</p>
+                            <p class="text-xs text-neutral-400 tracking-wider mt-1">專屬私密席次</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu Section -->
+    <section id="menu" class="py-24 md:py-32 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20 fade-in">
+                <span class="text-gold-400 tracking-[0.3em] font-serif uppercase text-xs mb-3 block">
+                    Signature Dishes
+                </span>
+                <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-neutral-50">
+                    精選主廚菜單
+                </h2>
+                <div class="h-[1px] w-16 bg-gold-400/80 mx-auto mt-6 mb-6"></div>
+                <p class="text-neutral-400 text-sm tracking-widest uppercase">
+                    每一道招牌皆經由時光與手藝沉澱
+                </p>
+            </div>
+
+            <!-- Menu Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                
+                <!-- Card 1 -->
+                <div class="bg-dark-800 rounded-sm overflow-hidden group border border-neutral-800 hover:border-gold-500/40 transition-all duration-500 flex flex-col md:flex-row h-full fade-in">
+                    <div class="md:w-2/5 aspect-[4/3] md:aspect-auto relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1632778149955-e80f8ceca218?q=80&w=800" 
+                             alt="香煎脆皮屏東櫻桃鴨胸" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x600/1e1e1a/d1ab57?text=Duck+Breast';">
+                    </div>
+                    <div class="md:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-lg md:text-xl font-semibold text-neutral-100 group-hover:text-gold-300 transition-colors duration-300">
+                                    香煎脆皮屏東櫻桃鴨胸
+                                </h3>
+                                <span class="font-serif text-gold-300 font-medium ml-4 shrink-0">NT$ 880</span>
+                            </div>
+                            <p class="text-neutral-400 text-sm leading-relaxed tracking-wider font-light">
+                                低溫慢煮保留豐盈肉汁，佐以在地蜜香紅茶調製的無花果醬，微甜解膩、層次分明。
+                            </p>
+                        </div>
+                        <div class="mt-6 flex items-center text-[11px] tracking-[0.2em] uppercase text-gold-400 font-serif">
+                            <span>主廚特選 ── Local Ingredients</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-dark-800 rounded-sm overflow-hidden group border border-neutral-800 hover:border-gold-500/40 transition-all duration-500 flex flex-col md:flex-row h-full fade-in">
+                    <div class="md:w-2/5 aspect-[4/3] md:aspect-auto relative overflow-hidden">
+                        <img src="./img/GE_Cam1.png" 
+                             alt="慢燉澳洲和牛頰" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x600/1e1e1a/d1ab57?text=Wagyu+Cheek';">
+                    </div>
+                    <div class="md:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-lg md:text-xl font-semibold text-neutral-100 group-hover:text-gold-300 transition-colors duration-300">
+                                    慢燉澳洲和牛頰配季節烤時蔬
+                                </h3>
+                                <span class="font-serif text-gold-300 font-medium ml-4 shrink-0">NT$ 1,280</span>
+                            </div>
+                            <p class="text-neutral-400 text-sm leading-relaxed tracking-wider font-light">
+                                耗時24小時以紅酒與百里香溫火細熬，肉質軟嫩近乎即化，濃郁醇香在口中久久不散。
+                            </p>
+                        </div>
+                        <div class="mt-6 flex items-center text-[11px] tracking-[0.2em] uppercase text-gold-400 font-serif">
+                            <span>工藝慢烹 ── Slow cooked 24H</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-dark-800 rounded-sm overflow-hidden group border border-neutral-800 hover:border-gold-500/40 transition-all duration-500 flex flex-col md:flex-row h-full fade-in">
+                    <div class="md:w-2/5 aspect-[4/3] md:aspect-auto relative overflow-hidden">
+                        <img src="./img/GE_Cam2.png" 
+                             alt="爐烤野生澎湖小卷與松露燉飯" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x600/1e1e1a/d1ab57?text=Truffle+Risotto';">
+                    </div>
+                    <div class="md:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-lg md:text-xl font-semibold text-neutral-100 group-hover:text-gold-300 transition-colors duration-300">
+                                    爐烤野生澎湖小卷與松露燉飯
+                                </h3>
+                                <span class="font-serif text-gold-300 font-medium ml-4 shrink-0">NT$ 720</span>
+                            </div>
+                            <p class="text-neutral-400 text-sm leading-relaxed tracking-wider font-light">
+                                現撈海味以炭火炙出誘人焦香，搭配吸飽昆布高湯的義大利米，鮮甜與松露香氣完美交織。
+                            </p>
+                        </div>
+                        <div class="mt-6 flex items-center text-[11px] tracking-[0.2em] uppercase text-gold-400 font-serif">
+                            <span>現捕海鮮 ── Wild Seafood</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-dark-800 rounded-sm overflow-hidden group border border-neutral-800 hover:border-gold-500/40 transition-all duration-500 flex flex-col md:flex-row h-full fade-in">
+                    <div class="md:w-2/5 aspect-[4/3] md:aspect-auto relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?q=80&w=800" 
+                             alt="特製手作法式焦糖烤布蕾" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x600/1e1e1a/d1ab57?text=Creme+Brulee';">
+                    </div>
+                    <div class="md:w-3/5 p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-lg md:text-xl font-semibold text-neutral-100 group-hover:text-gold-300 transition-colors duration-300">
+                                    特製手作法式焦糖烤布蕾
+                                </h3>
+                                <span class="font-serif text-gold-300 font-medium ml-4 shrink-0">NT$ 180</span>
+                            </div>
+                            <p class="text-neutral-400 text-sm leading-relaxed tracking-wider font-light">
+                                採用大溪地香草莢與在地放牧土雞蛋，滑嫩細緻中帶著微苦焦糖的優雅餘韻。
+                            </p>
+                        </div>
+                        <div class="mt-6 flex items-center text-[11px] tracking-[0.2em] uppercase text-gold-400 font-serif">
+                            <span>純手作點心 ── Handmade Dessert</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambience Grid Section -->
+    <section id="ambience" class="py-24 md:py-32 bg-dark-950 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-20 fade-in">
+                <span class="text-gold-400 tracking-[0.3em] font-serif uppercase text-xs mb-3 block">
+                    Our Space & Atmosphere
+                </span>
+                <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold tracking-wider text-neutral-50">
+                    慢活與極致氛圍
+                </h2>
+                <div class="h-[1px] w-16 bg-gold-400/80 mx-auto mt-6 mb-6"></div>
+                <p class="text-neutral-400 text-sm leading-relaxed font-serif max-w-lg mx-auto">
+                    推開木質大門，暖黃的燈光、溫潤的北歐木質傢俱與輕耳畔流淌的爵士樂，隔離了喧囂。我們刻意拉寬桌距、減少席次，為您保留私密尊榮。
+                </p>
+            </div>
+
+            <!-- Lightbox Ambience Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Image 1 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-sm aspect-[4/5] bg-neutral-900 border border-neutral-800 hover:border-gold-400/50 transition-all duration-300 fade-in" 
+                     onclick="openLightbox('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200', '暖心典雅的用餐空間')">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800" 
+                         alt="Dining area" 
+                         class="w-full h-full object-cover transition-transform duration-750 ease-out group-hover:scale-108"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1e1e1a/d1ab57?text=Ambience+Interior';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-left translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-gold-300 text-lg">典雅餐席</p>
+                            <p class="text-[10px] text-neutral-400 tracking-widest uppercase mt-1">Cozy Interior</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-sm aspect-[4/5] bg-neutral-900 border border-neutral-800 hover:border-gold-400/50 transition-all duration-300 fade-in"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200', '溫柔點綴的柔光餐桌')">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800" 
+                         alt="Candle table setup" 
+                         class="w-full h-full object-cover transition-transform duration-750 ease-out group-hover:scale-108"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1e1e1a/d1ab57?text=Ambience+Candle';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-left translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-gold-300 text-lg">燭光桌宴</p>
+                            <p class="text-[10px] text-neutral-400 tracking-widest uppercase mt-1">Candlelight</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-sm aspect-[4/5] bg-neutral-900 border border-neutral-800 hover:border-gold-400/50 transition-all duration-300 fade-in"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=1200', '精緻講究的餐酒搭配')">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800" 
+                         alt="Wine pouring" 
+                         class="w-full h-full object-cover transition-transform duration-750 ease-out group-hover:scale-108"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1e1e1a/d1ab57?text=Ambience+Wine';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-left translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-gold-300 text-lg">醇香珍釀</p>
+                            <p class="text-[10px] text-neutral-400 tracking-widest uppercase mt-1">Wine & Glass</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 4 -->
+                <div class="relative group cursor-pointer overflow-hidden rounded-sm aspect-[4/5] bg-neutral-900 border border-neutral-800 hover:border-gold-400/50 transition-all duration-300 fade-in"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1485686531765-ba63b07845a7?q=80&w=1200', '深夜專屬的微醺吧台區')">
+                    <img src="https://images.unsplash.com/photo-1485686531765-ba63b07845a7?q=80&w=800" 
+                         alt="Bar area" 
+                         class="w-full h-full object-cover transition-transform duration-750 ease-out group-hover:scale-108"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1e1e1a/d1ab57?text=Ambience+Bar';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-left translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-serif text-gold-300 text-lg">微醺吧台</p>
+                            <p class="text-[10px] text-neutral-400 tracking-widest uppercase mt-1">Private Bar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information & Map Section -->
+    <section id="contact" class="py-24 md:py-32 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
+                
+                <!-- Contact Details Card -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-dark-800 border border-neutral-800 p-8 md:p-12 rounded-sm fade-in">
+                    <div>
+                        <span class="text-gold-400 tracking-[0.3em] font-serif uppercase text-xs mb-3 block">Reservation & Info</span>
+                        <h2 class="font-serif text-3xl font-bold text-neutral-50 tracking-wider mb-6">聯絡與定位</h2>
+                        <div class="h-[1px] w-12 bg-gold-400/80 mb-8"></div>
+                        
+                        <p class="text-neutral-300 text-base font-serif leading-relaxed tracking-wider mb-10">
+                            我們於週二至週日 18:00 - 22:00 為您敞開大門，因席位有限，敬請點擊下方按鈕，提前為您的美好晚餐進行線上預約。
+                        </p>
+                        
+                        <!-- Details list with styled gold icons -->
+                        <div class="space-y-6 text-neutral-300">
+                            <div class="flex items-start">
+                                <span class="w-8 h-8 rounded-full border border-gold-400/30 flex items-center justify-center mr-4 text-gold-400 shrink-0">
+                                    <i class="fa-solid fa-clock text-xs"></i>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs text-neutral-400 uppercase tracking-widest font-serif">營業時間</h4>
+                                    <p class="text-sm mt-1">週二至週日 18:00 - 22:00（每週一公休）</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <span class="w-8 h-8 rounded-full border border-gold-400/30 flex items-center justify-center mr-4 text-gold-400 shrink-0">
+                                    <i class="fa-solid fa-location-dot text-xs"></i>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs text-neutral-400 uppercase tracking-widest font-serif">私廚地址</h4>
+                                    <p class="text-sm mt-1">台北市大安區光復南路時光弄 101 號 1 樓</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <span class="w-8 h-8 rounded-full border border-gold-400/30 flex items-center justify-center mr-4 text-gold-400 shrink-0">
+                                    <i class="fa-solid fa-phone text-xs"></i>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs text-neutral-400 uppercase tracking-widest font-serif">預約專線</h4>
+                                    <p class="text-sm mt-1">+886 2 2772 1900</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct reservation trigger in card -->
+                    <button onclick="openBookingModal()" class="mt-12 w-full py-4 bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold tracking-[0.25em] text-sm rounded-sm transition-all duration-300 uppercase shadow-md hover:shadow-gold-500/20">
+                        立即線上訂位
+                    </button>
+                </div>
+
+                <!-- Google Map Placeholder (Styled beautiful Dark iframe map) -->
+                <div class="lg:col-span-7 h-96 lg:h-auto min-h-[350px] relative rounded-sm overflow-hidden border border-neutral-800 fade-in">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d14459.20658428469!2d121.55163013000627!3d25.040777598818815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442abb127b8bfdd%3A0xe67be391be0267c4!2z6Ie65YyX5ZyL6Zqb6KGM5pS_5Lit5b_f!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw" 
+                        class="absolute inset-0 w-full h-full border-0 filter invert-[90%] hue-rotate-[180deg] contrast-[100%] brightness-[90%]" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-950 border-t border-neutral-900 py-12 md:py-16 text-neutral-500 text-xs tracking-wider">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
+                
+                <!-- Logo & Brand Info -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <h3 class="font-serif text-lg font-bold tracking-[0.2em] text-gold-400">蒔光私廚</h3>
+                    <p class="text-[9px] tracking-[0.3em] uppercase mt-1 text-neutral-400">SHI GUANG BISTRO</p>
+                    <p class="mt-4 text-neutral-600 max-w-xs leading-relaxed">
+                        在蒔光裡相聚，與最珍貴的人，用誠摯的溫度編織一段段關於生活的美味記憶。
+                    </p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-neutral-400">
+                    <a href="#about" class="hover:text-gold-300 transition-colors">關於我們</a>
+                    <a href="#menu" class="hover:text-gold-300 transition-colors">精選菜單</a>
+                    <a href="#ambience" class="hover:text-gold-300 transition-colors">空間氛圍</a>
+                    <a href="#contact" class="hover:text-gold-300 transition-colors">聯絡我們</a>
+                </div>
+
+                <!-- Social and Copyright -->
+                <div class="flex flex-col items-center md:items-end space-y-4">
+                    <div class="flex space-x-6 text-base text-neutral-400">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="hover:text-gold-300 transition-colors">
+                            <i class="fa-brands fa-line"></i>
+                        </a>
+                    </div>
+                    <p class="text-[10px] text-neutral-600">
+                        &copy; 2026 蒔光私廚. All rights reserved. 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal Backdrop (Initially hidden) -->
+    <div id="booking-modal" class="fixed inset-0 bg-dark-950/80 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 ease-in-out p-4">
+        <!-- Modal Card -->
+        <div class="bg-dark-900 border border-neutral-800 rounded-sm w-full max-w-xl p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]">
+            <!-- Close btn -->
+            <button onclick="closeBookingModal()" class="absolute top-6 right-6 text-neutral-400 hover:text-gold-300 text-2xl transition-colors duration-300">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="text-center mb-8">
+                <span class="text-gold-400 tracking-[0.2em] font-serif text-xs block mb-1">RESERVATION</span>
+                <h3 class="font-serif text-2xl font-semibold text-neutral-100">預約您的蒔光席次</h3>
+                <p class="text-xs text-neutral-500 mt-2">因席位有限，訂位將有專人回電確認方為成立</p>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Date Input -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2 font-medium">預約日期</label>
+                        <input type="date" required id="booking-date" class="w-full bg-dark-800 border border-neutral-700 rounded-sm px-4 py-3 text-sm text-neutral-200 focus:outline-none focus:border-gold-400 transition-colors">
+                    </div>
+                    <!-- Time Input -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2 font-medium">預約時段</label>
+                        <select required id="booking-time" class="w-full bg-dark-800 border border-neutral-700 rounded-sm px-4 py-3 text-sm text-neutral-200 focus:outline-none focus:border-gold-400 transition-colors">
+                            <option value="">選擇時段</option>
+                            <option value="18:00">18:00</option>
+                            <option value="18:30">18:30</option>
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Guest Counts -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2 font-medium">預約人數</label>
+                        <select required id="booking-guests" class="w-full bg-dark-800 border border-neutral-700 rounded-sm px-4 py-3 text-sm text-neutral-200 focus:outline-none focus:border-gold-400 transition-colors">
+                            <option value="">選擇人數</option>
+                            <option value="1">1 位</option>
+                            <option value="2">2 位</option>
+                            <option value="3">3 位</option>
+                            <option value="4">4 位</option>
+                            <option value="5-8">5-8 位（包廂）</option>
+                        </select>
+                    </div>
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2 font-medium">貴賓姓名</label>
+                        <input type="text" placeholder="例：林先生" required id="booking-name" class="w-full bg-dark-800 border border-neutral-700 rounded-sm px-4 py-3 text-sm text-neutral-200 focus:outline-none focus:border-gold-400 placeholder-neutral-600 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Phone number -->
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2 font-medium">聯絡電話</label>
+                    <input type="tel" placeholder="例：0912-345-678" required id="booking-phone" class="w-full bg-dark-800 border border-neutral-700 rounded-sm px-4 py-3 text-sm text-neutral-200 focus:outline-none focus:border-gold-400 placeholder-neutral-600 transition-colors">
+                </div>
+
+                <!-- Notes / Dietary Restrictions -->
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-neutral-400 mb-2 font-medium">特殊備註（過敏原或飲食禁忌）</label>
+                    <textarea rows="3" placeholder="若有對特定食物過敏、不食牛鴨，請在此備註..." id="booking-notes" class="w-full bg-dark-800 border border-neutral-700 rounded-sm px-4 py-3 text-sm text-neutral-200 focus:outline-none focus:border-gold-400 placeholder-neutral-600 transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold tracking-[0.25em] text-sm rounded-sm transition-all duration-300 uppercase mt-2">
+                    提交預約申請
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Feedback Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-dark-950/90 backdrop-blur-sm z-[60] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 ease-in-out p-4">
+        <div class="bg-dark-900 border border-gold-400/40 rounded-sm w-full max-w-md p-8 text-center relative shadow-2xl">
+            <span class="w-16 h-16 rounded-full bg-gold-400/10 border border-gold-400 flex items-center justify-center mx-auto text-gold-300 text-2xl mb-6">
+                <i class="fa-solid fa-envelope-circle-check"></i>
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-gold-300 tracking-wider mb-3">預約申請已送出</h3>
+            <p class="text-neutral-300 text-sm leading-relaxed mb-6">
+                我們已收到您的蒔光席位申請。<br>主廚團隊將在 24 小時內以電話與您確認細節，謝謝您的期待。
+            </p>
+            <button onclick="closeSuccessModal()" class="px-8 py-3 bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold tracking-wider text-xs rounded-sm transition-colors duration-300">
+                我知道了
+            </button>
+        </div>
+    </div>
+
+    <!-- Ambience Lightbox Overlay -->
+    <div id="lightbox" class="fixed inset-0 bg-dark-950/95 backdrop-blur-md z-50 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-all duration-500 ease-in-out p-4" onclick="closeLightbox()">
+        <!-- Close Button -->
+        <button class="absolute top-6 right-6 text-neutral-400 hover:text-gold-300 text-3xl transition-colors focus:outline-none" aria-label="Close Lightbox">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Large Image -->
+        <div class="max-w-4xl max-h-[75vh] relative overflow-hidden rounded-sm border border-neutral-800" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Zoomed Ambience Image" class="w-full h-auto max-h-[75vh] object-contain">
+        </div>
+        <!-- Caption -->
+        <p id="lightbox-caption" class="text-gold-300 tracking-widest font-serif text-base mt-6 text-center"></p>
+    </div>
+
+    <!-- Interactive Core Script -->
+    <script>
+        // --- Navbar Scroll Handling ---
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark-950/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-dark-950/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+            }
+            highlightActiveNav();
+        });
+
+        // --- Active Section Highlighting ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function highlightActiveNav() {
+            let scrollPosition = window.scrollY + 150; // offset
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const id = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // --- Mobile Menu Toggle Handler ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileMenuCloseBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close menu on clicking link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        // --- Fade-in Scroll Animations (IntersectionObserver) ---
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const elementObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Trigger only once
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            elementObserver.observe(element);
+        });
+
+        // --- Auto-rotating Taglines and Background Carousel in Hero Section ---
+        const slides = document.querySelectorAll('.hero-slide');
+        const taglines = document.querySelectorAll('.hero-tagline');
+        let currentSlideIndex = 0;
+        const slideInterval = 6000; // 6 seconds per slide rotation
+
+        function rotateSlides() {
+            // Fade out current
+            slides[currentSlideIndex].classList.add('opacity-0');
+            slides[currentSlideIndex].classList.remove('opacity-100', 'scale-100');
+            slides[currentSlideIndex].classList.add('scale-105');
+            
+            taglines[currentSlideIndex].classList.add('opacity-0');
+            setTimeout(() => {
+                taglines[currentSlideIndex].classList.add('hidden');
+            }, 500);
+
+            // Increment
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+
+            // Fade in next
+            setTimeout(() => {
+                slides[currentSlideIndex].classList.add('opacity-100', 'scale-100');
+                slides[currentSlideIndex].classList.remove('opacity-0', 'scale-105');
+                
+                taglines[currentSlideIndex].classList.remove('hidden');
+                setTimeout(() => {
+                    taglines[currentSlideIndex].classList.remove('opacity-0');
+                }, 100);
+            }, 500);
+        }
+
+        setInterval(rotateSlides, slideInterval);
+
+        // --- Booking Modal Actions ---
+        const bookingModal = document.getElementById('booking-modal');
+        const successModal = document.getElementById('success-modal');
+        const bookingDateInput = document.getElementById('booking-date');
+
+        // Set minimum booking date to today
+        const today = new Date().toISOString().split('T')[0];
+        bookingDateInput.min = today;
+
+        function openBookingModal() {
+            bookingModal.classList.remove('pointer-events-none', 'opacity-0');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('pointer-events-none', 'opacity-0');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            
+            // Collect form details (ready to send to backend in actual implementation)
+            const reservationDetails = {
+                date: document.getElementById('booking-date').value,
+                time: document.getElementById('booking-time').value,
+                guests: document.getElementById('booking-guests').value,
+                name: document.getElementById('booking-name').value,
+                phone: document.getElementById('booking-phone').value,
+                notes: document.getElementById('booking-notes').value
+            };
+            
+            // Console display for validation purposes
+            console.log("Shi-Guang Booking Received: ", reservationDetails);
+            
+            // Show Success Frame & Close Inputs
+            closeBookingModal();
+            document.getElementById('booking-form').reset();
+            
+            setTimeout(() => {
+                successModal.classList.remove('pointer-events-none', 'opacity-0');
+                document.body.classList.add('overflow-hidden');
+            }, 350);
+        }
+
+        function closeSuccessModal() {
+            successModal.classList.add('pointer-events-none', 'opacity-0');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // --- Ambience Lightbox Functions ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(imgSrc, captionText) {
+            lightboxImg.src = imgSrc;
+            lightboxCaption.textContent = captionText;
+            lightbox.classList.remove('pointer-events-none', 'opacity-0');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('pointer-events-none', 'opacity-0');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                lightboxImg.src = '';
+                lightboxCaption.textContent = '';
+            }, 500);
+        }
+
+        // Close on esc key press
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeBookingModal();
+                closeSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>

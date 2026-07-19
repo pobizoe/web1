@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森林漫步｜植萃防蟎舒壓寵物床</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            lightbg: '#FAF6F0',    /* Warm Cream Base */
+                            mating: '#F3E9DC',     /* Soft Muted Sand */
+                            accent: '#DDB892',     /* Soft Wood Accent */
+                            darkaccent: '#B08968', /* Deep Wood Accent */
+                            primary: '#5C6E58',    /* Healing Sage Green */
+                            primarydark: '#475544',/* Deep Forest Green */
+                            textdark: '#4A3E3D',   /* Warm Charcoal Text */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'sans-serif';
+            color: #4A3E3D;
+            background-color: #FAF6F0;
+        }
+        .carousel-item {
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .carousel-item.active {
+            opacity: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="https://tw.yahoo.com/" class="flex items-center space-x-2 group">
+                <div class="w-10 h-10 rounded-full bg-brand-primary flex items-center justify-center text-white text-lg shadow-md transition-transform group-hover:scale-105">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold text-brand-primary tracking-wider leading-none">森林漫步</span>
+                    <span class="text-xs text-brand-darkaccent tracking-widest font-serif">FOREST STROLL</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#hero" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">首頁款式</a>
+                <a href="#painpoints" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">困擾共鳴</a>
+                <a href="#features" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">四大特點</a>
+                <a href="#scenario" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">療癒日常</a>
+                <a href="#specs" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">規格成分</a>
+                <a href="#testimonials" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">家長見證</a>
+                <a href="#faq" class="text-brand-textdark hover:text-brand-primary transition-colors py-2 border-b-2 border-transparent hover:border-brand-primary">常見問答</a>
+            </nav>
+
+            <!-- CTA Display Box -->
+            <div class="hidden lg:block">
+                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-brand-primary/10 text-brand-primary">
+                    <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+                    全系列植萃配方
+                </span>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-brand-textdark hover:bg-brand-mating focus:outline-none transition-colors">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/98 border-t border-brand-mating transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-3">
+                <a href="#hero" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">首頁款式</a>
+                <a href="#painpoints" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">困擾共鳴</a>
+                <a href="#features" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">四大特點</a>
+                <a href="#scenario" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">療癒日常</a>
+                <a href="#specs" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">規格成分</a>
+                <a href="#testimonials" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">家長見證</a>
+                <a href="#faq" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-textdark hover:bg-brand-lightbg hover:text-brand-primary transition-colors">常見問答</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+
+        <!-- 1. Hero Section (Slider) -->
+        <section id="hero" class="relative bg-[#FAF6F0] overflow-hidden min-h-[500px] lg:min-h-[650px] flex items-center">
+            <!-- Carousel Outer Wrap -->
+            <div class="relative w-full overflow-hidden">
+                <!-- Slide List -->
+                <div id="carousel-inner" class="relative w-full">
+                    
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                            <!-- Text Block -->
+                            <div class="lg:col-span-5 text-center lg:text-left z-10">
+                                <span class="inline-block px-3 py-1 bg-brand-primary/15 text-brand-primary rounded-full text-xs font-semibold tracking-wider mb-4">森林漫步全新上市</span>
+                                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-textdark mb-6 leading-tight">
+                                    像躺在雲朵裡，<br class="hidden sm:inline">
+                                    給牠最溫柔的擁抱。
+                                </h1>
+                                <p class="text-stone-600 mb-8 max-w-md mx-auto lg:mx-0">
+                                    專為犬貓骨骼量身打造的舒壓睡床，結合物理防蟎與極致膚觸，讓牠每一次呼吸都沈浸在自然的懷抱中。
+                                </p>
+                                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                                    <a href="#features" class="px-6 py-3 bg-brand-primary hover:bg-brand-primarydark text-white rounded-full font-medium transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2">
+                                        探索產品細節 <i class="fa-solid fa-arrow-down text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Image Block -->
+                            <div class="lg:col-span-7 relative">
+                                <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=1200&h=900" alt="像躺在雲朵裡，給牠最溫柔的擁抱" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                            <!-- Text Block -->
+                            <div class="lg:col-span-5 text-center lg:text-left z-10">
+                                <span class="inline-block px-3 py-1 bg-brand-primary/15 text-brand-primary rounded-full text-xs font-semibold tracking-wider mb-4 font-sans">無毒草本驅螨</span>
+                                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-textdark mb-6 leading-tight">
+                                    告別抓抓癢癢，<br class="hidden sm:inline">
+                                    睡出天然防護力。
+                                </h1>
+                                <p class="text-stone-600 mb-8 max-w-md mx-auto lg:mx-0">
+                                    告別過敏，用天然精油與緊密物理織法為毛孩建立無形的保護罩，讓睡眠不再伴隨撓癢抓耳。
+                                </p>
+                                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                                    <a href="#painpoints" class="px-6 py-3 bg-brand-primary hover:bg-brand-primarydark text-white rounded-full font-medium transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2">
+                                        了解過敏原對策 <i class="fa-solid fa-arrow-down text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Image Block -->
+                            <div class="lg:col-span-7 relative">
+                                <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=1200&h=900" alt="告別抓抓癢癢，睡出天然防護力" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                            <!-- Text Block -->
+                            <div class="lg:col-span-5 text-center lg:text-left z-10">
+                                <span class="inline-block px-3 py-1 bg-brand-primary/15 text-brand-primary rounded-full text-xs font-semibold tracking-wider mb-4 font-sans">守護過敏體質</span>
+                                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-textdark mb-6 leading-tight">
+                                    植萃物理防蟎，<br class="hidden sm:inline">
+                                    守護敏感的毛寶貝。
+                                </h1>
+                                <p class="text-stone-600 mb-8 max-w-md mx-auto lg:mx-0">
+                                    獨家將尤加利精油微膠囊編織入布料，拒絕有害防腐殺蟲劑，只給寶貝溫和純粹的保護。
+                                </p>
+                                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                                    <a href="#specs" class="px-6 py-3 bg-brand-primary hover:bg-brand-primarydark text-white rounded-full font-medium transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2">
+                                        檢視安全成分 <i class="fa-solid fa-arrow-down text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Image Block -->
+                            <div class="lg:col-span-7 relative">
+                                <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                                    <img src="https://images.unsplash.com/photo-1541599540903-216a46cc1ad6?auto=format&fit=crop&q=80&w=1200&h=900" alt="植萃物理防蟎，守護敏感的毛寶貝" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="carousel-item">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                            <!-- Text Block -->
+                            <div class="lg:col-span-5 text-center lg:text-left z-10">
+                                <span class="inline-block px-3 py-1 bg-brand-primary/15 text-brand-primary rounded-full text-xs font-semibold tracking-wider mb-4 font-sans">飼主貼心設計</span>
+                                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-textdark mb-6 leading-tight">
+                                    輕輕一拆即洗，<br class="hidden sm:inline">
+                                    生活就該這麼愜意。
+                                </h1>
+                                <p class="text-stone-600 mb-8 max-w-md mx-auto lg:mx-0">
+                                    可全拆洗雙面布套搭配防水高透氣內膽，好洗易乾，維護毛孩整潔就像日常倒水般優雅、自然。
+                                </p>
+                                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                                    <a href="#testimonials" class="px-6 py-3 bg-brand-primary hover:bg-brand-primarydark text-white rounded-full font-medium transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2">
+                                        看看大家的使用心得 <i class="fa-solid fa-arrow-down text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- Image Block -->
+                            <div class="lg:col-span-7 relative">
+                                <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                                    <img src="https://images.unsplash.com/photo-1513360309081-36f5e878fc11?auto=format&fit=crop&q=80&w=1200&h=900" alt="輕輕一拆即洗，生活就該這麼愜意" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center space-x-4 z-20">
+                    <button id="carousel-prev" class="w-10 h-10 rounded-full bg-white/80 hover:bg-white text-brand-textdark flex items-center justify-center shadow-md transition-transform active:scale-95">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <!-- Indicators -->
+                    <div id="carousel-dots" class="flex space-x-2"></div>
+                    <button id="carousel-next" class="w-10 h-10 rounded-full bg-white/80 hover:bg-white text-brand-textdark flex items-center justify-center shadow-md transition-transform active:scale-95">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 2. Pain Points Section -->
+        <section id="painpoints" class="py-20 bg-brand-mating/30 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Text Area -->
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-[2px] bg-brand-primary"></span>
+                            <span class="text-brand-primary font-semibold tracking-wider text-sm">敏感毛寶貝的無聲請求</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-brand-textdark tracking-tight mb-8">
+                            看著毛孩抓抓咬咬，卻只能乾心疼？
+                        </h2>
+                        
+                        <!-- Pain Points List -->
+                        <div class="space-y-6">
+                            <div class="bg-white/70 p-6 rounded-2xl border-l-4 border-brand-accent/70 shadow-sm flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-red-50 text-red-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bug-slash text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-brand-textdark font-medium leading-relaxed mb-1 text-lg">
+                                        反覆難解的搔抓泛紅
+                                    </p>
+                                    <p class="text-stone-600 text-sm leading-relaxed">
+                                        看著毛孩身上總是紅紅一塊、頻繁抓撓，擦了好多肌膚保養品卻還是反覆發生，身為家長的你，心裡一定既心疼又無奈。
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/70 p-6 rounded-2xl border-l-4 border-brand-accent/70 shadow-sm flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-wind text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-brand-textdark font-medium leading-relaxed mb-1 text-lg">
+                                        換季引起的隱形過敏原
+                                    </p>
+                                    <p class="text-stone-600 text-sm leading-relaxed">
+                                        每次換季，家裡的塵蟎和皮屑就成了隱形的過敏原，看著牠睡得不安穩、頻頻翻身，多想給牠一個真正純淨無負擔的睡眠空間。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Image -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=800&h=1000" alt="正在尋求安慰的無助狗兒" class="w-full h-full object-cover">
+                            <!-- Overlay Card -->
+                            <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-brand-mating text-center">
+                                <p class="text-brand-textdark font-medium text-sm">
+                                    「超過 70% 的犬貓皮膚問題，皆與睡眠環境中潛藏的塵蟎、細菌密切相關。」
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. Product Features Section -->
+        <section id="features" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-primary font-semibold tracking-wider text-sm block mb-2">匠心研發四大技術</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-brand-textdark tracking-tight mb-4">
+                        四大極致呵護，打造毛孩五星級深睡眠
+                    </h2>
+                    <p class="text-stone-500 text-sm">
+                        我們將天然植萃保護力融入高科技承托系統，讓床墊不僅是一塊軟墊，更是保護骨骼和毛皮的堅固防線。
+                    </p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Feature 1 -->
+                    <div class="bg-brand-lightbg p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-brand-mating/40 flex flex-col items-center text-center group hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-primary text-white flex items-center justify-center mb-6 text-2xl shadow-lg group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-textdark mb-3">
+                            尤加利植萃驅蟎技術
+                        </h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            在織品中融入天然尤加利精油微膠囊，利用自然氣味溫和驅避塵蟎，不刺激毛孩敏銳的嗅覺與細緻肌膚。
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="bg-brand-lightbg p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-brand-mating/40 flex flex-col items-center text-center group hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-primary text-white flex items-center justify-center mb-6 text-2xl shadow-lg group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-textdark mb-3">
+                            減壓慢回彈記憶棉
+                        </h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            專為寵物骨骼設計的厚實釋壓承托層，能完美貼合身形，溫柔呵護高齡或活動量大毛孩的關節健康。
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="bg-brand-lightbg p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-brand-mating/40 flex flex-col items-center text-center group hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-primary text-white flex items-center justify-center mb-6 text-2xl shadow-lg group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-droplet-slash"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-textdark mb-3">
+                            物理性防水防汙內裡
+                        </h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            內層採用高透氣防護套阻絕尿液與口水滲入枕芯，阻斷細菌滋生溫床，大幅延長床墊的使用壽命。
+                        </p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="bg-brand-lightbg p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-brand-mating/40 flex flex-col items-center text-center group hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-primary text-white flex items-center justify-center mb-6 text-2xl shadow-lg group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-arrows-spin"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-textdark mb-3">
+                            全拆洗雙面感溫布套
+                        </h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            一面是四季皆宜的純棉親膚面料，另一面是降溫散熱的涼感網布，拉鍊一拉即可輕鬆拆卸投入洗衣機。
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. Usage Scenario Section -->
+        <section id="scenario" class="py-20 bg-brand-mating/20 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Side Image -->
+                    <div class="lg:col-span-6 relative">
+                        <!-- Big image container with beautiful framing -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=1200&h=900" alt="午後陽光中舒服小憩的狗狗" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Tiny absolute decoration badge -->
+                        <div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-brand-accent/20 flex items-center justify-center -z-10 animate-spin-slow">
+                        </div>
+                    </div>
+
+                    <!-- Right Side Story Text -->
+                    <div class="lg:col-span-6 lg:pl-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-[2px] bg-brand-primary"></span>
+                            <span class="text-brand-primary font-semibold tracking-wider text-sm">午後的小確幸</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-brand-textdark tracking-tight mb-6">
+                            森林漫步：最貼心、純粹的居家陪伴
+                        </h2>
+                        
+                        <div class="bg-white/80 p-8 rounded-2xl border-l-8 border-brand-primary shadow-sm relative">
+                            <!-- Quotation marks decor -->
+                            <i class="fa-solid fa-quote-left text-brand-accent/30 text-5xl absolute top-4 left-4 -z-0"></i>
+                            <p class="text-stone-700 leading-relaxed relative z-10 text-base md:text-lg italic">
+                                午後的陽光剛好灑落在客廳角落，毛孩伸了個懶腰，熟練地走向牠專屬的「森林漫步寵物床」。一躺下去，微微下陷的記憶棉溫柔地包裹著牠的身軀，微弱的淡淡草本氣息讓牠緊繃的身心慢慢放鬆。看著牠不再頻繁抓癢，而是安穩地沉入夢鄉，甚至發出滿足的呼嚕聲，這一刻，家裡瀰漫著最單純、最療癒的幸福感。
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. Specs & Ingredients Section -->
+        <section id="specs" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-primary font-semibold tracking-wider text-sm block mb-2">嚴謹標準．極致安全</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-brand-textdark tracking-tight mb-4">
+                        產品成分與規格說明
+                    </h2>
+                    <p class="text-stone-500 text-sm">
+                        堅持採用頂級物理與植萃防蟎結構，經國際多項嚴格安檢測試，為毛孩建立最高等級防衛線。
+                    </p>
+                </div>
+
+                <!-- Layout Wrapper -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    
+                    <!-- Table Spec Card -->
+                    <div class="bg-brand-lightbg rounded-3xl p-8 border border-brand-mating/60 shadow-sm">
+                        <h3 class="text-xl font-bold text-brand-textdark mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-list text-brand-primary"></i> 規格詳細說明表
+                        </h3>
+                        <div class="divide-y divide-brand-mating/40">
+                            
+                            <!-- Item 1 -->
+                            <div class="py-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                                <span class="text-stone-500 text-sm font-medium">產品名稱</span>
+                                <span class="text-brand-textdark font-bold text-base">森林漫步｜植萃防蟎舒壓寵物床</span>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="py-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                                <span class="text-stone-500 text-sm font-medium">表布材質</span>
+                                <span class="text-brand-textdark text-sm">
+                                    A面 - 100% 物理防蟎親膚棉 / B面 - 降溫涼感透氣網布
+                                </span>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="py-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                                <span class="text-stone-500 text-sm font-medium">內膽材質</span>
+                                <span class="text-brand-textdark text-sm">
+                                    無毒認證減壓記憶棉、高彈力硬質支撐棉、物理防潑水內裡套
+                                </span>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div class="py-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                                <span class="text-stone-500 text-sm font-medium">植萃成分</span>
+                                <span class="text-brand-textdark text-sm flex items-center gap-1.5 justify-end">
+                                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+                                    天然尤加利微膠囊配方
+                                </span>
+                            </div>
+
+                            <!-- Item 5 -->
+                            <div class="py-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                                <span class="text-stone-500 text-sm font-medium">認證標準</span>
+                                <span class="text-brand-primary text-sm font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-shield-halved text-xs"></i> 經 Intertek 安全檢測無毒無殘留
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Size Card with Quick Visualization -->
+                    <div class="bg-brand-lightbg rounded-3xl p-8 border border-brand-mating/60 shadow-sm flex flex-col h-full justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-textdark mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-arrows-up-down-left-right text-brand-primary"></i> 尺寸選擇參考指南
+                            </h3>
+                            <p class="text-stone-500 text-sm mb-6">
+                                請根據毛寶貝的身形與習慣體重，挑選最適宜的慢回彈睡墊尺寸。
+                            </p>
+
+                            <!-- S/M/L Selection Display -->
+                            <div class="space-y-4">
+                                <!-- S -->
+                                <div class="bg-white p-4 rounded-xl border border-brand-mating/40 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-brand-mating text-brand-primary font-bold flex items-center justify-center">S</div>
+                                        <div>
+                                            <p class="text-brand-textdark font-bold text-sm">S 碼 (50x40x8 cm)</p>
+                                            <p class="text-xs text-stone-400">迷你犬、一般家貓</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold px-3 py-1 bg-brand-primary/10 text-brand-primary rounded-full">適合 5kg 以下</span>
+                                </div>
+                                <!-- M -->
+                                <div class="bg-white p-4 rounded-xl border border-brand-mating/40 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-brand-mating text-brand-primary font-bold flex items-center justify-center">M</div>
+                                        <div>
+                                            <p class="text-brand-textdark font-bold text-sm">M 碼 (70x55x10 cm)</p>
+                                            <p class="text-xs text-stone-400">中型犬貓、多貓共用</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold px-3 py-1 bg-brand-primary/10 text-brand-primary rounded-full">適合 15kg 以下</span>
+                                </div>
+                                <!-- L -->
+                                <div class="bg-white p-4 rounded-xl border border-brand-mating/40 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-brand-mating text-brand-primary font-bold flex items-center justify-center">L</div>
+                                        <div>
+                                            <p class="text-brand-textdark font-bold text-sm">L 碼 (90x70x12 cm)</p>
+                                            <p class="text-xs text-stone-400">大型犬、黃金獵犬等</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold px-3 py-1 bg-brand-primary/10 text-brand-primary rounded-full">適合 30kg 以下</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. Customer Testimonials Section -->
+        <section id="testimonials" class="py-20 bg-brand-mating/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-primary font-semibold tracking-wider text-sm block mb-2">真實家庭口碑推薦</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-brand-textdark tracking-tight mb-4">
+                        聽聽體驗過的家長怎麼說
+                    </h2>
+                    <p class="text-stone-500 text-sm">
+                        我們邀約了幾位長期受毛孩過敏、關節問題困擾的家長進行實際測試，這是他們的真實回饋。
+                    </p>
+                </div>
+
+                <!-- Testimonial Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-brand-mating/40 flex flex-col justify-between relative group hover:shadow-md transition-shadow">
+                        <div>
+                            <!-- Star rating -->
+                            <div class="flex items-center gap-1 text-amber-400 mb-6 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-brand-textdark text-sm leading-relaxed mb-6 italic">
+                                「我們家柴柴皮膚超敏感，以前睡一般的睡墊常常抓個不停。換了這款床墊一週後，抓抓的次數明顯變少了，而且牠現在一整天都黏在上面，趕都趕不走，真的買對了！」
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-6 border-t border-brand-mating/40">
+                            <!-- Soft Avatar representation -->
+                            <div class="w-10 h-10 rounded-full bg-[#E6CCB2] flex items-center justify-center text-brand-textdark font-bold text-sm shrink-0 shadow-sm">
+                                C
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-brand-textdark">柴犬 Cooper 媽媽</h4>
+                                <p class="text-xs text-stone-400">極度敏感肌柴犬家庭</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-brand-mating/40 flex flex-col justify-between relative group hover:shadow-md transition-shadow">
+                        <div>
+                            <!-- Star rating -->
+                            <div class="flex items-center gap-1 text-amber-400 mb-6 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-brand-textdark text-sm leading-relaxed mb-6 italic">
+                                「家裡貓咪多，最怕床墊吸味道。這款的防潑水內裡設計太貼心，吐毛球或不小心沾到髒污，布套拆下來丟洗衣機就乾乾淨淨，完全沒有殘留異味，大推！」
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-6 border-t border-brand-mating/40">
+                            <!-- Soft Avatar representation -->
+                            <div class="w-10 h-10 rounded-full bg-[#DDB892] flex items-center justify-center text-brand-textdark font-bold text-sm shrink-0 shadow-sm">
+                                W
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-brand-textdark">瑋瑋</h4>
+                                <p class="text-xs text-stone-400">三貓共處的多貓家庭</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-brand-mating/40 flex flex-col justify-between relative group hover:shadow-md transition-shadow">
+                        <div>
+                            <!-- Star rating -->
+                            <div class="flex items-center gap-1 text-amber-400 mb-6 text-sm">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-brand-textdark text-sm leading-relaxed mb-6 italic">
+                                「我們家老黃金關節不太好，這款床墊厚實有支撐力，牠起身的動作變得輕鬆很多。摸起來質感非常好，放在客廳也像個高級擺飾，極度滿意。」
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-6 border-t border-brand-mating/40">
+                            <!-- Soft Avatar representation -->
+                            <div class="w-10 h-10 rounded-full bg-[#B08968] flex items-center justify-center text-brand-textdark font-bold text-sm shrink-0 shadow-sm">
+                                C
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-brand-textdark">資深狗奴 小陳</h4>
+                                <p class="text-xs text-stone-400">高齡黃金獵犬家庭</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 7. FAQ Section -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center mb-16">
+                    <span class="text-brand-primary font-semibold tracking-wider text-sm block mb-2">解決家長的所有疑問</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-brand-textdark tracking-tight mb-4">
+                        常見問題解答
+                    </h2>
+                    <p class="text-stone-500 text-sm">
+                        為您整理關於清潔、安全與材質的常見疑問，讓您可以買得安心、讓寶貝用得放心。
+                    </p>
+                </div>
+
+                <!-- Accordion Wraps -->
+                <div class="space-y-4">
+                    
+                    <!-- Accordion Item 1 -->
+                    <div class="accordion-item border border-brand-mating bg-brand-lightbg/40 rounded-2xl overflow-hidden transition-all duration-300">
+                        <button class="accordion-trigger w-full px-6 py-5 text-left flex justify-between items-center text-brand-textdark font-bold text-base md:text-lg hover:bg-brand-lightbg transition-colors focus:outline-none">
+                            <span>Q1：植萃防蟎成分對貓咪或狗狗安全嗎？會不會有刺鼻的味道？</span>
+                            <span class="accordion-icon shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-primary shadow-sm transition-transform duration-300">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 text-stone-600 text-sm md:text-base leading-relaxed border-t border-brand-mating/40 pt-4 bg-white/70">
+                                請家長放心！我們採用的是微量且經過溫和包覆技術處理的天然尤加利成分，氣味極其微弱，只有靈敏的塵蟎能避開，對犬貓的嗅覺與身體完全安全無害，不含任何環境荷爾蒙或防腐殺蟲劑。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="accordion-item border border-brand-mating bg-brand-lightbg/40 rounded-2xl overflow-hidden transition-all duration-300">
+                        <button class="accordion-trigger w-full px-6 py-5 text-left flex justify-between items-center text-brand-textdark font-bold text-base md:text-lg hover:bg-brand-lightbg transition-colors focus:outline-none">
+                            <span>Q2：床墊如果髒了該如何清潔維護？</span>
+                            <span class="accordion-icon shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-primary shadow-sm transition-transform duration-300">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 text-stone-600 text-sm md:text-base leading-relaxed border-t border-brand-mating/40 pt-4 bg-white/70">
+                                外層的雙面布套設有隱形拉鍊，可以直接拆下放入洗衣袋後慢速機洗（建議自然陰乾，勿高溫烘乾）。內層的防水防塵套若有髒污，只需以濕布擦拭乾淨即可，記憶棉芯請勿水洗或曝曬陽光。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 3 -->
+                    <div class="accordion-item border border-brand-mating bg-brand-lightbg/40 rounded-2xl overflow-hidden transition-all duration-300">
+                        <button class="accordion-trigger w-full px-6 py-5 text-left flex justify-between items-center text-brand-textdark font-bold text-base md:text-lg hover:bg-brand-lightbg transition-colors focus:outline-none">
+                            <span>Q3：這款床墊防咬防抓嗎？如果毛孩破壞力很強適合嗎？</span>
+                            <span class="accordion-icon shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-primary shadow-sm transition-transform duration-300">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                            <div class="px-6 pb-6 text-stone-600 text-sm md:text-base leading-relaxed border-t border-brand-mating/40 pt-4 bg-white/70">
+                                我們外層選用的是緊密編織的高耐磨親膚布料，日常的抓撓、踩踏皆能輕鬆應付。不過若毛孩處於磨牙期或有嚴重的啃咬破壞習慣，仍建議家長初期在旁陪伴引導，或搭配潔牙玩具分散其注意力喔。
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. Footer Section -->
+    <footer class="bg-brand-textdark text-white pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/10">
+                <!-- Branding column -->
+                <div class="md:col-span-5 flex flex-col space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-primary flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-lg font-bold tracking-wider text-white">森林漫步</span>
+                            <span class="text-xs text-white/50 tracking-widest font-serif">FOREST STROLL</span>
+                        </div>
+                    </div>
+                    <p class="text-stone-300 text-sm max-w-sm leading-relaxed">
+                        我們專注於將純淨的自然草本科技，融入每日的毛孩睡眠日常中，守護每一個為敏感或關節困擾的毛寶貝與辛勤的主人。
+                    </p>
+                </div>
+
+                <!-- Fast Links Grid -->
+                <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-white font-bold text-sm mb-4">產品專區</h4>
+                        <ul class="space-y-2.5 text-stone-300 text-sm">
+                            <li><a href="#hero" class="hover:text-brand-accent transition-colors">床墊系列款式</a></li>
+                            <li><a href="#features" class="hover:text-brand-accent transition-colors">植萃防蟎技術</a></li>
+                            <li><a href="#specs" class="hover:text-brand-accent transition-colors">規格與尺寸指引</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm mb-4">支持與客服</h4>
+                        <ul class="space-y-2.5 text-stone-300 text-sm">
+                            <li><a href="#faq" class="hover:text-brand-accent transition-colors">常見問答 FAQ</a></li>
+                            <li><a href="#testimonials" class="hover:text-brand-accent transition-colors">家長實際心得</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <h4 class="text-white font-bold text-sm mb-4 font-sans">關注最新消息</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-primary hover:text-white flex items-center justify-center transition-all text-stone-300">
+                                <i class="fa-brands fa-facebook-f text-sm"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-primary hover:text-white flex items-center justify-center transition-all text-stone-300">
+                                <i class="fa-brands fa-instagram text-sm"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-primary hover:text-white flex items-center justify-center transition-all text-stone-300">
+                                <i class="fa-brands fa-line text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Note -->
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-stone-400">
+                <p>&copy; 2026 森林漫步 Forest Stroll. All Rights Reserved. 本網頁內容為行銷概念展示，無實際交易功能。</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">隱私權保護政策</a>
+                    <a href="#" class="hover:text-white transition-colors">服務條款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Interactive JS -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-xl';
+            }
+        });
+
+        // Close Mobile Menu on Click of any Nav link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // 2. Beautiful Slider / Carousel Logic
+        const slides = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const dotsContainer = document.getElementById('carousel-dots');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Generate indicators
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = `w-3 h-3 rounded-full transition-all duration-300 ${index === 0 ? 'bg-brand-primary w-6' : 'bg-brand-textdark/25 hover:bg-brand-textdark/45'}`;
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                resetAutoplay();
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = dotsContainer.querySelectorAll('button');
+
+        function updateSliderUI() {
+            slides.forEach((slide, idx) => {
+                if (idx === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.className = 'w-3 h-3 rounded-full bg-brand-primary w-6 transition-all duration-300';
+                } else {
+                    dot.className = 'w-3 h-3 rounded-full bg-brand-textdark/25 hover:bg-brand-textdark/45 transition-all duration-300';
+                }
+            });
+        }
+
+        function goToSlide(n) {
+            currentSlide = (n + slides.length) % slides.length;
+            updateSliderUI();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoplay();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoplay();
+        });
+
+        // Autoplay
+        function startAutoplay() {
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        function resetAutoplay() {
+            clearInterval(slideInterval);
+            startAutoplay();
+        }
+
+        // Start slide rotation
+        startAutoplay();
+
+        // 3. Smooth FAQ Accordion Toggle
+        const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+        
+        accordionTriggers.forEach(trigger => {
+            trigger.addEventListener('click', function() {
+                const parent = this.parentElement;
+                const content = parent.querySelector('.accordion-content');
+                const icon = parent.querySelector('.accordion-icon');
+                
+                // Toggle active state
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                
+                // Close all other elements first for a accordion look
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    item.style.maxHeight = '0px';
+                    item.parentElement.querySelector('.accordion-icon').classList.remove('rotate-180');
+                    item.parentElement.classList.remove('border-brand-primary');
+                    item.parentElement.classList.add('border-brand-mating');
+                });
+                
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.classList.add('rotate-180');
+                    parent.classList.remove('border-brand-mating');
+                    parent.classList.add('border-brand-primary');
+                } else {
+                    content.style.maxHeight = '0px';
+                    icon.classList.remove('rotate-180');
+                    parent.classList.add('border-brand-mating');
+                    parent.classList.remove('border-brand-primary');
+                }
+            });
+        });
+
+        // Initialize first FAQ open elegantly on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const firstTrigger = document.querySelector('.accordion-trigger');
+            if (firstTrigger) {
+                firstTrigger.click();
+            }
+        });
+    </script>
+</body>
+</html>
